@@ -1,0 +1,42 @@
+<html>
+
+<head>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+    <div id="map" style="height: 100%;"></div>
+    <script>
+        var map = L.map('map').setView([-6.2, 106.816666], 13); // Jakarta
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        const cctvData = [
+            {
+                "cctv_id": "2916",
+                "site_name": "Gelora-004-700047_4",
+                "url": "http://cctv.balitower.co.id:80/Gelora-004-700047_4/embed.html",
+                "lat": "-6.22489",
+                "lng": "106.80458",
+                "location": "Jl. Pintu Gelora 1 (Samping Fx)",
+                "walikota": "Jakarta Pusat",
+                "kecamatan": "Tanahabang",
+                "kelurahan": "Gelora"
+            }
+        ]
+
+        cctvData.forEach(cctv => {
+            const marker = L.marker([cctv.lat, cctv.lng]).addTo(map);
+            const cctvUrl = cctv.url.replace('cctv.balitower.co.id:80', 'cctv.balitower.co.id')
+
+            const iframe = `<iframe src="${cctvUrl}" width="300" height="200" frameborder="0" allowfullscreen></iframe>`;
+            // Bind popup with iframe content
+            marker.bindPopup(iframe);
+            // L.marker([cctv.lat, cctv.lng]).addTo(map).bindPopup(cctv.site_name + '<iframe src="' + cctv.url.replace('cctv.balitower.co.id:80', 'cctv.balitower.co.id') + '?proto=hls" allowfullscreen="" sandbox="allow-same-origin allow-scripts allow-popups allow-forms" allow="autoplay" loading="lazy" frameborder="0" marginheight="0" marginwidth="0" width="640" height="360"></iframe>');
+        });
+    </script>
+</body>
+
+</html>
