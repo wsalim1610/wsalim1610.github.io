@@ -122,7 +122,6 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 <div class="scen" role="region" aria-label="Usage scenario"><div class="wrap"><span class="sl">Scenario</span><div class="presets" id="presets"></div><span class="sv" id="sv"></span></div></div>
 
 <section class="band" id="summary"><div class="wrap">
-  <div class="draft">Draft estimate for internal discussion. Prices and data locations checked 7 to 11 Dec 2026, including Google's increases from 1 Jan 2027. Needs human review before any decision.</div>
   <h1 id="title">Voice roleplay cost at the planning scenario</h1>
   <p class="lede" id="lede"></p>
   <div class="figs" id="figs"></div>
@@ -136,14 +135,14 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
     <a class="d" href="#data"><span class="n">3</span><h3>Where may the conversation be processed?</h3><span class="rec">Compliance to approve US or EU processing, on a paid Google Cloud account</span><span class="why">No Indonesian or Singapore option exists for these models. The free tier may train on our data and is ruled out.</span></a>
     <a class="d" href="#talk"><span class="n">4</span><h3>Push-to-talk or hands-free?</h3><span class="rec">Push-to-talk, as in the POC</span><span class="why">Without it a nearby voice was answered in 14 of 14 test clips. Hands-free can be piloted later.</span></a>
   </div>
-  <p class="note" style="margin-top:14px">Not in these figures: engineering to productionise, audit log storage, session recordings, tax. Agent counts are examples, not Sequis figures.</p>
+  <p class="note" style="margin-top:14px">Not in these figures: engineering to productionise, audit log storage, session recordings, tax. Agent counts are examples.</p>
 </div></section>
 
 <section class="band alt" id="how"><div class="wrap">
   <h2>A session runs through five parts, and the AI part is always outside Indonesia</h2>
   <p>The POC works end to end on iOS: the app joins a LiveKit room, our Python agent plays the prospect with Gemini, and a scorecard comes back at the end. The phone holds no AI keys, so prompts, models and scenarios change without an app release.</p>
   <div class="flow">
-    <div><div class="zone zid">Indonesia</div><div class="st zid"><b>Sequis Pro app</b><p>Push-to-talk, transcript, reply suggestions, scorecard. Gets a short-lived room token from our backend.</p><span class="loc">Agent's phone</span></div></div>
+    <div><div class="zone zid">Indonesia</div><div class="st zid"><b>Mobile app</b><p>Push-to-talk, transcript, reply suggestions, scorecard. Gets a short-lived room token from our backend.</p><span class="loc">Agent's phone</span></div></div>
     <div><div class="zone zlk">LiveKit</div><div class="st zlk"><b>Media server</b><p>Carries the audio both ways over WebRTC; the noise filter runs here on Cloud.</p><span class="loc">Nearest edge; Asia pinning on Scale</span></div></div>
     <div><div class="zone zlk">LiveKit</div><div class="st zlk"><b>Our agent</b><p>Python, LiveKit Agents. Runs the scenario (curated, synthesized or custom), the coach and prospect turns, and the scorecard.</p><span class="loc">LiveKit Cloud, or our servers</span></div></div>
     <div><div class="zone zus">Google Cloud</div><div class="st zus"><b>Voice models</b><p>Gemini 3.8 Live, or 3.5 Transcribe + 3.5 Flash-Lite + 3.8 Flash TTS.</p><span class="loc">US or EU only</span></div></div>
